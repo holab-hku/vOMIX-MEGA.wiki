@@ -5,7 +5,7 @@ vOMIX-MEGA is here to simplify everything, remove tedious ad-hoc coding, simplif
 1. **Install vOMIX-MEGA**
 2. **Configure a `sample_list.csv` file**
 
-> NOTE: The `sample_list.csv` takes SRA accessions and automatically downloads and processes the data for you!
+> NOTE: The `sample_list.csv` takes SRA accessions and automatically downloads and processes the data for you.
 
 > NOTE: vOMIX-MEGA has been designed to use a maximum of 24Gb of memory regardless of the size of data and number of threads used. That's what makes vOMIX-MEGA awesome. You can further reduce this number by introducing the `--config splits=8` which will reduce memory use at the expense of computation time. More on that later.
 

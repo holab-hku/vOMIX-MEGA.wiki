@@ -43,6 +43,9 @@ cd vOMIX-MEGA
 ```
 
 _1.3 Test Viral Contig Identification using Sample Data_
+
+> NOTE: The Vomix CLI uses the format `vomix <module> <options>` to run. Please see https://github.com/holab-hku/vOMIX-MEGA/wiki/Run-&-Configuration for more information
+
 ```bash
 # Use more memory (22 GB) but run faster (~10 mins)
 vomix viral-identify --outdir test_res --fasta sample/contigs/contigs_simulated_viral_nonviral.fasta --splits 0 -j 4 --latency-wait 20 
@@ -53,9 +56,6 @@ vomix viral-identify --outdir test_res --fasta sample/contigs/contigs_simulated_
 
 _Options:_
 ```
-module
-    Chooses the vOMIX-MEGA module to run 
-
 --latency-wait
     Wait-time to check for files when they are created. Min 20 seconds for CheckV-PyHMMER
 

@@ -16,63 +16,55 @@
 * ⚙️ [Viral Benchmark Tools](#%EF%B8%8F-viral-benchmark-tools)
 
 # 📑 General Configuration 
-All the parameters of vOMIX-MEGA are configured using the `config/config.yml` file. You can create a custom `config.yml` by downloading the template from our GitHub page, altering the parameters, and passing it to the `--configfile config.yml` parameter. 
+All the parameters of vOMIX-MEGA are configured using the `config/config.yml` file. You can create a custom `config.yml` by downloading the template from our GitHub page, altering the parameters, and passing it to the `--custom-config config.yml` parameter when running a module. 
 
 > NOTE: The config.yml file needs to maintain the correct formatting. We check the format of the config file using JSON schemas and will throw warnings if the proper formatting is not maintained. You can always reference the original correct formatting of [config.yml here](https://github.com/holab-hku/vOMIX-MEGA/blob/main/config/config.yml).  
 
-Alternatively, you can pass individual parameters to snakemake using the `--config` flag, which we will demonstrate in this tutorial per module. Even though vOMIX-MEGA is rigorously benchmarked and we use the best standard settings for all modules, we've made it entirely adjustable to your use. 
+Alternatively, you can pass individual parameters to snakemake using the `--snakemake-args` flag, which we will demonstrate in this tutorial per module. Even though vOMIX-MEGA is rigorously benchmarked and we use the best standard settings for all modules, we've made it entirely adjustable to your use. 
 
-_Universal Configuration:_
+_Universal Configurations for Modules:_
 ```
---config
-    module
-        Chooses the vOMIX-MEGA module to run || default: "end-to-end"
-    workdir
-        Set the working directory for Snakefile (We recommend not changing this)
-    outdir
-        Select the output directory for hierarchal results formatting || default: "./results"
-    intermediate
-        Flag to keep LARGE intermediate files generated during analysis || default: False
-    splits
-        Splits data into N chunks to reduce memory usage wherever possible || default: 0
+--workdir <String> #Set the working directory for Snakefile
+    
+--outdir <String> #Select the output directory for hierarchal results formatting || default: "./results"
+    
+--intermediate <Boolean> #Flag to keep LARGE intermediate files generated during analysis || default: False
+    
+--splits <int> #Splits data into N chunks to reduce memory usage wherever possible || default: 0
 ```
-_To check the full snakemake run options run:_
 
-```h
-snakemake -h
-```
 # 📑 Command Line Format 
-Running vOMIX-MEGA with snakemake on the command line is simple. The general structure of running an analysis with vOMIX-MEGA is made up of three different components
+
+Running vOMIX-MEGA on the command line follows the following format:
 
 ```bash
-# 1) Snakemake command
-snakemake 
-
-# 2) --config to pass vOMIX-MEGA commands 
---config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" 
-
-# 3) Snakemake execution parameters 
---use-conda -j 4 --latency-wait 20
+vomix <module> <configurations>
 ```
 
-_Together they make:_
+The full list of modules vOMIX-MEGA can run can be checked by accessing the help: 
 ```bash
-snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
+vomix -h
 ```
-> NOTE: To view all configurations you can pass to vOMIX-MEGA using `--config`, you can check the `config/config.yml` file. To view all Snakemake execution parameters, you can run `snakemake -h`
 
-You can use three different input types to pass on data to vOMIX-MEGA following the format:
+Moreover, the available configurations for each module can be checked with: 
+```bash
+vomix <module > -h
+```
+> NOTE: To view all configurations you can pass to vOMIX-MEGA, you can also check the `config/config.yml` file. To view all Snakemake execution parameters, you can run `snakemake -h`
+
+You can use three different input types to pass on data to vOMIX-MEGA. Here are some examples following the above formats:
 ```bash
 # sample_list.csv format with datadir for fastq files
-snakemake --config module="viral-identify" samplelist="sample/sample_list.csv" datadir="sample/fastq" outdir="sample/results" --use-conda -j 4 --latency-wait 20
+vomix viral-identify --samplelist sample/sample_list.csv --datadir sample/fastq --outdir sample/results -j 4 --latency-wait 20
 
 # single fasta file input accepted in certain modules
-snakemake --config module="viral-identify" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results" --use-conda -j 4 --latency-wait 20
+vomix viral-identify --fasta sample/contigs/contigs_simulated_viral_nonviral.fasta --outdir sample/results -j 4 --latency-wait 20
 
 # directory of fasta files accepted in certain modules
-snakemake --config module="viral-identify" fastadir="sample/contigs/" outdir="sample/results" --use-conda -j 4 --latency-wait 20
-
+vomix viral-identify --fastadir sample/contigs/ --outdir sample/results -j 4 --latency-wait 20
 ```
+
+> NOTE: `-j <int>` refers to at most N CPU cluster/cloud jobs in parallel, while `latency-wait <int>` refers to the seconds if an output file of a job is not present after the job finished. Both these configurations refer to the Snakemake execution parameters.
 
 > NOTE: Not all modules accept all three inputs. Please check this page for each module to see what inputs are accepted. In general, `sample_list.csv` is what you will need for comprehensive analysis, while `fasta` and `fastadir` allow each module to be used independently without the need for running previous vOMIX-MEGA steps.  
 

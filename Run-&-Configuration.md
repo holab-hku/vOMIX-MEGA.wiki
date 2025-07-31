@@ -80,16 +80,22 @@ _Options:_
 ```
 --dwnldparams <String> 
   Parameters for fasterq-dump for downloading from sra tools https://github.com/ncbi/sra-tools/wiki/HowTo:-fasterq-dump || default: ""
+
 --pigzparams <String>
   Parameters of pigz for compressing downloaded fastq files https://github.com/madler/pigz || default: ""
+
 --fastpparams <String>
   Parameters to pass on fastp software https://github.com/OpenGene/fastp || default: ""
+
 --hostileparams <String>
   Parameters for hostile decontamination https://github.com/bede/hostile|| default: ""
+
 --hostilealigner <String>
   Which mapper to use for host decontamination- bowtie2 or minimap2 (recommended) || default: "minimap2"
+
 --palignerparams <String>
   PLEASE DO NOT change the -x sr for minimap2 to make sure it can accurately map short reads || default: "-x sr"
+
 --indexpath <String>
   Path to host contamination || default: "./workflow/database/hostile/human-t2t-hla.fa.gz"
 ```
@@ -101,19 +107,21 @@ _Accepted Inputs:_
 ## 🛠️ Assembly & Co-assembly
 _Quick Run:_
 ```bash
-snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
+vomix assembly --assembler megahit --outdir sample/results --datadir sample/fastq --samplelist sample/sample_list.csv -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    megahit-minlen
-        Minimum length for MEGAHIT to use for contig building || default: 300
-    megahit-params
-        Extra parameters to hand off to MEGAHIT software https://github.com/voutcn/megahit || default: "--prune-level 3"
-    spades-params
-        Parameters to pass on fastp software https://github.com/OpenGene/fastp || default: "--meta"
-    spades-memory
-        Parameters for hostile decontamination https://github.com/bede/hostile|| default: 250 NUM
+--megahit-minlen <int>
+  Minimum length for MEGAHIT to use for contig building || default: 300
+
+--megahit-params <String>
+  Extra parameters to hand off to MEGAHIT software https://github.com/voutcn/megahit || default: "--prune-level 3"
+
+--spades-params <String>
+  Parameters to pass on fastp software https://github.com/OpenGene/fastp || default: "--meta"
+
+--spades-memory <int>
+  Parameters for hostile decontamination https://github.com/bede/hostile|| default: 250 NUM
 ```
 _Accepted Inputs:_
 1. Sample List CSV ✅
@@ -123,36 +131,47 @@ _Accepted Inputs:_
 ## 🦠 Viral Identify
 _Quick Run:_
 ```bash
-snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
+vomix viral-identify --outdir sample/results --datadir sample/fastq --samplelist sample/sample_list.csv -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
-    genomad-db
-        Path to geNomad's databases || default: "workflow/database/genomad" [STR]
-    genomad-minlen
-        Minimum viral contig length for the geNomad cutoff || default: 1500 [INT]
-    genomad-params
-        Additional parameters to hand off to geNomad's analysis || default: "" [STR]
-    genomad-cutoff
-        Parameters for hostile decontamination https://github.com/bede/hostile|| default: 0.7 [INT]
-    checkv-original
-        Flag to use CheckV original instead of the much faster version in vOMIX-MEGA, CheckV-PyHMMER. || default: False [True or False]
-    checkv-params
-        Additional parameters to pass on to CheckV. Read more at https://bitbucket.org/berkeleylab/CheckV/src || default: "" [STR]
-    checkv-database
-        Path to CheckV's database || default: "workflow/database/checkv" [STR]
-    clustering-fast
-        Flag to run fast clustering using CheckV's MEGABLAST approach. If set to False, CD-HIT will be used. Proceed with caution as it can be extremely slow at large sequence numbers. || default: True [True or False]
-    cdhit-params
+--contig-minlen <int>
+  Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+
+--genomad-db <String>
+  Path to geNomad's databases || default: "workflow/database/genomad" [STR]
+
+--genomad-minlen <int>
+  Minimum viral contig length for the geNomad cutoff || default: 1500 [INT]
+
+--genomad-params <String>
+  Additional parameters to hand off to geNomad's analysis || default: "" [STR]
+
+--genomad-cutoff <int>
+  Parameters for hostile decontamination https://github.com/bede/hostile|| default: 0.7 [INT]
+
+--checkv-original <boolean>
+  Flag to use CheckV original instead of the much faster version in vOMIX-MEGA, CheckV-PyHMMER. || default: False [True or False]
+
+--checkv-params <String>
+  Additional parameters to pass on to CheckV. Read more at https://bitbucket.org/berkeleylab/CheckV/src || default: "" [STR]
+
+--checkv-database <String>
+  Path to CheckV's database || default: "workflow/database/checkv" [STR]
+
+--clustering-fast <Boolean>
+  Flag to run fast clustering using CheckV's MEGABLAST approach. If set to False, CD-HIT will be used. Proceed with caution as it can be extremely slow at large sequence numbers. || default: True [True or False]
+
+--cdhit-params <String>
         Additional parameters to pass on to CD-HIT if clustering-fast is set to False. Read more at https://github.com/weizhongli/cdhit/blob/master/doc/cdhit-user-guide.wiki || default: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5" [STR]
-    vOTU-ani
+
+--vOTU-ani <int>
         Minimum average nucleotide identity for fast clustering algorithm of viral contigs || default: 95 [INT]
-    vOTU-targetcov
+
+--vOTU-targetcov <int>
         Minimum target coverage for fast clustering algorithm of viral contigs || default: 85 [NUM]
-    vOTU-querycov
+
+--vOTU-querycov <int>
         Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
 ```
 _Accepted Inputs:_

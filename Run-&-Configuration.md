@@ -48,7 +48,7 @@ vomix -h
 
 Moreover, the available configurations for each module can be checked with: 
 ```bash
-vomix <module > -h
+vomix <module> -h
 ```
 > NOTE: To view all configurations you can pass to vOMIX-MEGA, you can also check the `config/config.yml` file. To view all Snakemake execution parameters, you can run `snakemake -h`
 
@@ -64,7 +64,7 @@ vomix viral-identify --fasta sample/contigs/contigs_simulated_viral_nonviral.fas
 vomix viral-identify --fastadir sample/contigs/ --outdir sample/results -j 4 --latency-wait 20
 ```
 
-> NOTE: `-j <int>` refers to at most N CPU cluster/cloud jobs in parallel, while `latency-wait <int>` refers to the seconds if an output file of a job is not present after the job finished. Both these configurations refer to the Snakemake execution parameters.
+`-j <int>` refers to at most N CPU cluster/cloud jobs in parallel, while `latency-wait <int>` refers to the seconds if an output file of a job is not present after the job finished. Both these configurations refer to the Snakemake execution parameters.
 
 > NOTE: Not all modules accept all three inputs. Please check this page for each module to see what inputs are accepted. In general, `sample_list.csv` is what you will need for comprehensive analysis, while `fasta` and `fastadir` allow each module to be used independently without the need for running previous vOMIX-MEGA steps.  
 
@@ -74,25 +74,24 @@ vomix viral-identify --fastadir sample/contigs/ --outdir sample/results -j 4 --l
 
 _Quick Run:_
 ```bash
-snakemake --config module="preprocess" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
+vomix preprocess --decontam-host False --outdir sample/results --datadir sample/fastq --samplelist sample/sample_list.csv -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    dwnldparams
-        Parameters for fasterq-dump for downloading from sra tools https://github.com/ncbi/sra-tools/wiki/HowTo:-fasterq-dump || default: ""
-    pigzparams
-        Parameters of pigz for compressing downloaded fastq files https://github.com/madler/pigz || default: ""
-    fastpparams
-        Parameters to pass on fastp software https://github.com/OpenGene/fastp || default: ""
-    hostileparams
-        Parameters for hostile decontamination https://github.com/bede/hostile|| default: ""
-    hostilealigner
-        Which mapper to use for host decontamination- bowtie2 or minimap2 (recommended) || default: "minimap2"
-    alignerparams
-        PLEASE DO NOT change the -x sr for minimap2 to make sure it can accurately map short reads || default: "-x sr"
-    indexpath
-        Path to host contamination || default: "./workflow/database/hostile/human-t2t-hla.fa.gz"
+--dwnldparams <String> 
+  Parameters for fasterq-dump for downloading from sra tools https://github.com/ncbi/sra-tools/wiki/HowTo:-fasterq-dump || default: ""
+--pigzparams <String>
+  Parameters of pigz for compressing downloaded fastq files https://github.com/madler/pigz || default: ""
+--fastpparams <String>
+  Parameters to pass on fastp software https://github.com/OpenGene/fastp || default: ""
+--hostileparams <String>
+  Parameters for hostile decontamination https://github.com/bede/hostile|| default: ""
+--hostilealigner <String>
+  Which mapper to use for host decontamination- bowtie2 or minimap2 (recommended) || default: "minimap2"
+--palignerparams <String>
+  PLEASE DO NOT change the -x sr for minimap2 to make sure it can accurately map short reads || default: "-x sr"
+--indexpath <String>
+  Path to host contamination || default: "./workflow/database/hostile/human-t2t-hla.fa.gz"
 ```
 _Accepted Inputs:_
 1. Sample List CSV ✅

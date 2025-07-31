@@ -15,7 +15,7 @@ vOMIX-MEGA is here to simplify everything, remove tedious ad-hoc coding, simplif
 
 > NOTE: Before installation, please make sure that your conda is up to date for snakemake compatibility.
 
-_1.1 Install the vOMIX-MEGA base environment:_
+_1.1 Install the vOMIX-MEGA Base Environment:_
 
 ```bash
 # Make sure conda is updated for snakemake compatibility [IMPORTANT]
@@ -24,8 +24,7 @@ conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
 
-
-# Install base environment
+# Install Base Environment
 conda create -n vomix -c conda-forge snakemake=8.25.5 biopython=1.84 -y # does not include cluster execution plugs. See more at https://snakemake.github.io/snakemake-plugin-catalog/index.html
 conda activate vomix # activates the vomix enviroment
 
@@ -34,12 +33,13 @@ snakemake -v # shows the current snakemake version
 conda info -envs # the vomix environment should be shown to be active
 ```
 
-_1.2 Download the GitHub repository_
+_1.2 Download the GitHub Repository and Install vOMIX-MEGA
 
 ```bash
 # clone from GitHub
 git clone https://github.com/holab-hku/vOMIX-MEGA
 cd vOMIX-MEGA
+pip install .
 ```
 
 _1.3 Test Viral Contig Identification using Sample Data_

@@ -182,27 +182,33 @@ _Accepted Inputs:_
 ## 🦠 Viral Taxonomy
 _Quick Run:_
 ```
-snakemake --config module="viral-taxonomy" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
+vomix viral-taxonomy --fasta sample/contigs/contigs_simulated_viral_nonviral.fasta --outdir sample/results -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    viphogs-hmmeval
-        Minimum e value for ViPhogs hmms to be considered a hit || default: 0.01 [NUM]
-    viphogs-prop
-        Minimum proportion of annotated genes required for taxonomic assignment || default: 0.6 [NUM]
-    PhaBox2-db
-        Path to phabox database directory || default: "workflow/database/phabox_db_v2"
-    phagcn-minlen
-        Minimum contig length to filter before PaGCN taxonomy annotation || default: 1500 [INT]
-    phagcn-params
-        Additional parameters to pass on to PhaGCN || default: "" [STR]
-    diamond-params
-        Parameters for taxonomic classification using diamond || default: "--query-cover 50 --subject-cover 50 --evalue 1e-5 --max-target-seqs 1000" [INT] || WARNING: strongly recommend not changing this as it has been extensively tested by https://doi.org/10.1038/s41564-021-00928-6
-    genomad-db
-        Path to geNomad database directory || default: "workflow/database/genomad" [STR]
-    genomad-params
-        Additional parameters to pass on to geNomad || default: "--enable-score-calibration --relaxed" [INT]
+--viphogs-hmmeval <int>
+  Minimum e value for ViPhogs hmms to be considered a hit || default: 0.01 [NUM]
+
+--viphogs-prop <int>
+  Minimum proportion of annotated genes required for taxonomic assignment || default: 0.6 [NUM]
+
+--PhaBox2-db <String>
+  Path to phabox database directory || default: "workflow/database/phabox_db_v2"
+
+--phagcn-minlen <int>
+  Minimum contig length to filter before PaGCN taxonomy annotation || default: 1500 [INT]
+
+--phagcn-params <String>
+  Additional parameters to pass on to PhaGCN || default: "" [STR]
+
+--diamond-params <String>
+  Parameters for taxonomic classification using diamond || default: "--query-cover 50 --subject-cover 50 --evalue 1e-5 --max-target-seqs 1000" [INT] || WARNING: strongly recommend not changing this as it has been extensively tested by https://doi.org/10.1038/s41564-021-00928-6
+
+--genomad-db <String>
+  Path to geNomad database directory || default: "workflow/database/genomad" [STR]
+
+--genomad-params <int>
+  Additional parameters to pass on to geNomad || default: "--enable-score-calibration --relaxed" [INT]
 ```
 _Accepted Inputs:_
 1. Sample List CSV ✅
@@ -212,19 +218,21 @@ _Accepted Inputs:_
 ## 🦠 Viral Host
 _Quick Run:_
 ```
-snakemake --config module="viral-host" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
+vomix viral-host --fasta sample/contigs/contigs_simulated_viral_nonviral.fasta --outdir sample/results -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    CHERRY-params
-        Parameters to pass on to CHERRY for host identification. Read more at https://phage.ee.cityu.edu.hk/wiki || default: "" [STR]
-    PhaTYP-params
-        Parameters to pass on to MaxBin2 for lifestyle identification. Read more at https://phage.ee.cityu.edu.hk/wiki || default: "" [STR]
-    iphop-cutoff
-        The number of correct host predictions was evaluated for 3 different score cutoffs corresponding to 20%, 10%, and 5% estimated FDR || default: 90 [NUM]
-    iphop-params
-        Parameters to pass on to iPhOp for consensus host analysis. Read more at https://bitbucket.org/srouxjgi/iphop/src || default: "" [STR]
+--CHERRY-params <String>
+  Parameters to pass on to CHERRY for host identification. Read more at https://phage.ee.cityu.edu.hk/wiki || default: "" [STR]
+
+--PhaTYP-params <String>
+  Parameters to pass on to MaxBin2 for lifestyle identification. Read more at https://phage.ee.cityu.edu.hk/wiki || default: "" [STR]
+
+--iphop-cutoff <int>
+  The number of correct host predictions was evaluated for 3 different score cutoffs corresponding to 20%, 10%, and 5% estimated FDR || default: 90 [NUM]
+
+--iphop-params <String>
+  Parameters to pass on to iPhOp for consensus host analysis. Read more at https://bitbucket.org/srouxjgi/iphop/src || default: "" [STR]
 
 ```
 _Accepted Inputs:_
@@ -235,15 +243,15 @@ _Accepted Inputs:_
 ## 🦠 Viral Community
 _Quick Run:_
 ```
-snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 -c 4 --latency-wait 20
+vomix viral-community --outdir sample/results --datadir sample/fastq --sample/sample_list.csv -j 4 -c 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    mpa-indexv
-        The version of the MetaPhlAn4 database to download || default: "mpa_vOct22_CHOCOPhlAnSGB_202212" [STR]
-    mpa-params
-        Additional parameters to pass on to metaphlan function. See https://huttenhower.sph.harvard.edu/metaphlan/ for more. || default: "--ignore_eukaryotes" [STR]
+--mpa-indexv <String>
+  The version of the MetaPhlAn4 database to download || default: "mpa_vOct22_CHOCOPhlAnSGB_202212" [STR]
+
+--mpa-params <String>
+  Additional parameters to pass on to metaphlan function. See https://huttenhower.sph.harvard.edu/metaphlan/ for more. || default: "--ignore_eukaryotes" [STR]
 
 ```
 _Accepted Inputs:_
@@ -255,15 +263,15 @@ _Accepted Inputs:_
 ## 🦠 Viral Annotate
 _Quick Run:_
 ```
-snakemake --config module="viral-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
+vomix viral-annotate --outdir sample/results --datadir sample/fastq --samplelist sample/sample_list.csv -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    eggNOG-params
-        Parameters for running eggNOG-mapper v2. See more at https://github.com/eggnogdb/eggnog-mapper/wiki || default: "-m diamond --hmm_evalue 0.001 --hmm_score 60 --query-cover 20 --subject-cover 20 --tax_scope auto --target_orthologs all --go_evidence non-electronic --report_orthologs" [INT]
-    PhaVIP-params
-        Minimum contig length to filter BEFORE viral identification || default: "" [STR]
+--eggNOG-params <int>
+  Parameters for running eggNOG-mapper v2. See more at https://github.com/eggnogdb/eggnog-mapper/wiki || default: "-m diamond --hmm_evalue 0.001 --hmm_score 60 --query-cover 20 --subject-cover 20 --tax_scope auto --target_orthologs all --go_evidence non-electronic --report_orthologs" [INT]
+
+--PhaVIP-params <String>
+  Minimum contig length to filter BEFORE viral identification || default: "" [STR]
 
 ```
 _Accepted Inputs:_
@@ -274,15 +282,15 @@ _Accepted Inputs:_
 ## 🧫 Prokaryotic Community
 _Quick Run:_
 ```
-snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 -c 4 --latency-wait 20
+vomix prok-community --outdir sample/results --datadir sample/fastq --samplelist sample/sample_list.csv -j 4 -c 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    mpa-params
-        Parameters for metaphlan function. See more at https://huttenhower.sph.harvard.edu/metaphlan/ || default: "--ignore_eukaryotes" [STR]
-    mpa-indexv
-        Database version for metaphlan to use. See more at https://huttenhower.sph.harvard.edu/metaphlan/ || default: "mpa_vOct22_CHOCOPhlAnSGB_202212" [STR]
+--mpa-params <String>
+  Parameters for metaphlan function. See more at https://huttenhower.sph.harvard.edu/metaphlan/ || default: "--ignore_eukaryotes" [STR]
+
+--mpa-indexv <String>
+  Database version for metaphlan to use. See more at https://huttenhower.sph.harvard.edu/metaphlan/ || default: "mpa_vOct22_CHOCOPhlAnSGB_202212" [STR]
 
 ```
 _Accepted Inputs:_
@@ -293,29 +301,36 @@ _Accepted Inputs:_
 ## 🧫 Prokaryotic Binning (Coming Soon)
 _Quick Run:_
 ```bash
-snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
+vomix prok-binning --outdir sample/results --datadir sample/fastq --samplelist sample/sample_list.csv -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    binning-consensus
-        Flag to indicate whether multitool binning should be performed with CONCOCT, MetaBAT2, and MaxBin2 and consensus derived from DASTool OR only single-tool binning is performed with VAMB || default: True [True or False]
-    strobealign-params
-        Parameters to pass on to strobealign for short-read alignment. Read more at https://github.com/ksahlin/strobealign || default: "" [STR]
-    MetaBAT2-params
-        Parameters to pass on to MetaBAT2 for consensus binning. Read more at https://gensoft.pasteur.fr/docs/MetaBAT/2.15/ || default: "-m 1500" [STR]
-    MaxBin2-params
-        Parameters to pass on to MaxBin2 for consensus binning. Read more at https://flowcraft.readthedocs.io/en/latest/user/components/maxbin2.html || default: "-min_contig_length 1500 -max_iteration 50 -prob_threshold 0.9" [STR]
-    CONCOCT-params
-        Parameters to pass on to CONCOCT for consensus binning. Read more at https://concoct.readthedocs.io/en/stable/|| default: "" [STR]
-    jgi-summarize-params
-        Parameters to pass on to the jgi_summarize_bam_contig_depths function for MetaBAT2 for transforming depth samples from MaxBin2 for MetaBAT2.|| default: "--percentIdentity 97" [STR]
-    DASTool-params
-        Parameters to pass on to DASTool for consensus binning. Read more at https://github.com/cmks/DAS_Tool || default: "" [STR]
-    drep-params
-        Parameters to pass on to to dRep for dereplication of MAGs. Read more at https://drep.readthedocs.io/en/latest/overview.html  || default: "" [STR]
-    VAMB-params
-        Parameters to pass on to VAMB for single-tool binning. Read more at https://github.com/RasmussenLab/vamb || default: "-m 100" [STR]
+--binning-consensus
+  Flag to indicate whether multitool binning should be performed with CONCOCT, MetaBAT2, and MaxBin2 and consensus derived from DASTool OR only single-tool binning is performed with VAMB || default: True [True or False]
+
+--strobealign-params
+  Parameters to pass on to strobealign for short-read alignment. Read more at https://github.com/ksahlin/strobealign || default: "" [STR]
+
+--MetaBAT2-params
+  Parameters to pass on to MetaBAT2 for consensus binning. Read more at https://gensoft.pasteur.fr/docs/MetaBAT/2.15/ || default: "-m 1500" [STR]
+
+--MaxBin2-params
+  Parameters to pass on to MaxBin2 for consensus binning. Read more at https://flowcraft.readthedocs.io/en/latest/user/components/maxbin2.html || default: "-min_contig_length 1500 -max_iteration 50 -prob_threshold 0.9" [STR]
+
+--CONCOCT-params
+  Parameters to pass on to CONCOCT for consensus binning. Read more at https://concoct.readthedocs.io/en/stable/|| default: "" [STR]
+
+--jgi-summarize-params
+  Parameters to pass on to the jgi_summarize_bam_contig_depths function for MetaBAT2 for transforming depth samples from MaxBin2 for MetaBAT2.|| default: "--percentIdentity 97" [STR]
+
+--DASTool-params
+  Parameters to pass on to DASTool for consensus binning. Read more at https://github.com/cmks/DAS_Tool || default: "" [STR]
+
+--drep-params
+  Parameters to pass on to to dRep for dereplication of MAGs. Read more at https://drep.readthedocs.io/en/latest/overview.html  || default: "" [STR]
+
+--VAMB-params
+  Parameters to pass on to VAMB for single-tool binning. Read more at https://github.com/RasmussenLab/vamb || default: "-m 100" [STR]
 
 ```
 _Accepted Inputs:_
@@ -326,8 +341,8 @@ _Accepted Inputs:_
 ## 🧫 Prokaryotic Annotate
 _Quick Run:_
 ```bash
-snakemake --config module="prok-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
-```
+vomix prok-annotate --outdir sample/results --datadir sample/fastq --samplelist sample/sample_list.csv -j 4 --latency-wait 20
+``` 
 _Options:_
 ```
 --config
@@ -340,7 +355,7 @@ _Accepted Inputs:_
 ## 💻 End-to-end
 _Quick Run:_
 ```
-snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 -c 4
+vomix end-to-end --outdir sample/results --datadir sample/fastq --samplelist sample/sample_list.csv -j 4 -c 4
 ```
 _Options are same as listed above_
 
@@ -352,21 +367,24 @@ _Accepted Inputs:_
 ## ⚙️ Cluster Fast
 _Quick Run:_
 ```
-snakemake --config module="cluster-fast" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
+vomix cluster-fast --fasta sample/contigs/contigs_simulated_viral_nonviral.fasta --outdir sample/results -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    clustering-fast
-        Flag to run fast clustering using CheckV's MEGABLAST approach. If set to False, CD-HIT will be used. Proceed with caution as it can be extremely slow at large sequence numbers. || default: True [True or False]
-    cdhit-params
-        Additional parameters to pass on to CD-HIT if clustering-fast is set to False. Read more at https://github.com/weizhongli/cdhit/blob/master/doc/cdhit-user-guide.wiki || default: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5" [STR]
-    vOTU-ani
-        Minimum average nucleotide identity for fast clustering algorithm of viral contigs || default: 95 [INT]
-    vOTU-targetcov
-        Minimum target coverage for fast clustering algorithm of viral contigs || default: 85 [NUM]
-    vOTU-querycov
-        Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
+--clustering-fast <Boolean>
+  Flag to run fast clustering using CheckV's MEGABLAST approach. If set to False, CD-HIT will be used. Proceed with caution as it can be extremely slow at large sequence numbers. || default: True [True or False]
+
+--cdhit-params <String>
+  Additional parameters to pass on to CD-HIT if clustering-fast is set to False. Read more at https://github.com/weizhongli/cdhit/blob/master/doc/cdhit-user-guide.wiki || default: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5" [STR]
+
+--vOTU-ani <int>
+  Minimum average nucleotide identity for fast clustering algorithm of viral contigs || default: 95 [INT]
+
+--vOTU-targetcov <int>
+  Minimum target coverage for fast clustering algorithm of viral contigs || default: 85 [NUM]
+
+--vOTU-querycov <int>
+  Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
 ```
 _Accepted Inputs:_
 1. Sample List CSV ❌
@@ -376,17 +394,18 @@ _Accepted Inputs:_
 ## ⚙️ CheckV-PyHMMER
 _Quick Run:_
 ```
-snakemake --config module="checkv-pyhmmer" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
+vomix checkv-pyhmmer --fasta sample/contigs/contigs_simulated_viral_nonviral.fasta --outdir sample/results -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    checkv-original
-        Flag to use CheckV original instead of the much faster version in vOMIX-MEGA, CheckV-PyHMMER. || default: False [True or False]
-    checkv-params
-        Additional parameters to pass on to CheckV. Read more at https://bitbucket.org/berkeleylab/CheckV/src || default: "" [STR]
-    checkv-database
-        Path to CheckV's database || default: "workflow/database/checkv" [STR]
+--checkv-original <Boolean>
+  Flag to use CheckV original instead of the much faster version in vOMIX-MEGA, CheckV-PyHMMER. || default: False [True or False]
+
+--checkv-params <String>
+  Additional parameters to pass on to CheckV. Read more at https://bitbucket.org/berkeleylab/CheckV/src || default: "" [STR]
+
+--checkv-database <String>
+  Path to CheckV's database || default: "workflow/database/checkv" [STR]
 ```
 _Accepted Inputs:_
 1. Sample List CSV ❌
@@ -396,27 +415,33 @@ _Accepted Inputs:_
 ## ⚙️ Setup-Database
 _Quick Run:_
 ```
-snakemake --config module="setup-database" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
+vomix setup-database --fasta sample/contigs/contigs_simulated_viral_nonviral.fasta --outdir sample/results -j 4 --latency-wait 20
 ```
 _Options:_
 ```
---config
-    PhaBox2-db
-        Path to PhaBox2 database for download || default: "workflow/database/phabox_db_v2" [STR]
-    genomad-db
-        Path to geNomad database for download || default: "workflow/database/genomad" [STR]
-    checkv-db
-        Path to CheckV database for download || default: "workflow/database/phabox_db_v2" [STR]
-    eggNOG-db
-        Path to eggNOG v2 database for download || default: "workflow/database/eggNOGv2" [STR]
-    eggNOG-db-params
-        Parameters for downloading eggNOG v2 database || default: "" [STR]
-    virsorter2-db
-        Path to VirSorter2 database for download || default: "workflow/database/virsorter2" [STR]
-    iphop-db
-        Path to iPHoP database for download || default: "workflow/database/iphop/Aug_2023_pub_rw" [STR]
-    humann-db
-        Path to HUMAnN3 databases for download || default: "workflow/database/humann" [STR]
+--PhaBox2-db <String>
+  Path to PhaBox2 database for download || default: "workflow/database/phabox_db_v2" [STR]
+
+--genomad-db <String>
+  Path to geNomad database for download || default: "workflow/database/genomad" [STR]
+
+--checkv-db <String>
+  Path to CheckV database for download || default: "workflow/database/phabox_db_v2" [STR]
+
+--eggNOG-db <String>
+  Path to eggNOG v2 database for download || default: "workflow/database/eggNOGv2" [STR]
+
+--eggNOG-db-params <String>
+  Parameters for downloading eggNOG v2 database || default: "" [STR]
+
+--virsorter2-db <String>
+  Path to VirSorter2 database for download || default: "workflow/database/virsorter2" [STR]
+
+--iphop-db <String>
+  Path to iPHoP database for download || default: "workflow/database/iphop/Aug_2023_pub_rw" [STR]
+
+--humann-db <String>
+  Path to HUMAnN3 databases for download || default: "workflow/database/humann" [STR]
 
 ```
 _Accepted Inputs:_

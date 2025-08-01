@@ -163,16 +163,16 @@ _Options:_
   Flag to run fast clustering using CheckV's MEGABLAST approach. If set to False, CD-HIT will be used. Proceed with caution as it can be extremely slow at large sequence numbers. || default: True [True or False]
 
 --cdhit-params <String>
-        Additional parameters to pass on to CD-HIT if clustering-fast is set to False. Read more at https://github.com/weizhongli/cdhit/blob/master/doc/cdhit-user-guide.wiki || default: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5" [STR]
+  Additional parameters to pass on to CD-HIT if clustering-fast is set to False. Read more at https://github.com/weizhongli/cdhit/blob/master/doc/cdhit-user-guide.wiki || default: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5" [STR]
 
 --vOTU-ani <int>
-        Minimum average nucleotide identity for fast clustering algorithm of viral contigs || default: 95 [INT]
+  Minimum average nucleotide identity for fast clustering algorithm of viral contigs || default: 95 [INT]
 
 --vOTU-targetcov <int>
-        Minimum target coverage for fast clustering algorithm of viral contigs || default: 85 [NUM]
+  Minimum target coverage for fast clustering algorithm of viral contigs || default: 85 [NUM]
 
 --vOTU-querycov <int>
-        Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
+  Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
 ```
 _Accepted Inputs:_
 1. Sample List CSV ✅
